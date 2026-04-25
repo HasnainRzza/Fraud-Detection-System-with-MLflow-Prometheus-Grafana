@@ -1,0 +1,29 @@
+groups:
+  - name: MLOps_Alerts
+    rules:
+      - alert: HighAPILatency
+        expr: rate(http_request_duration_seconds_sum[1m]) / rate(http_request_duration_seconds_count[1m]) > 2.0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High API Latency detected"
+          description: "API latency is averaging above 2 seconds over the last minute."
+
+      - alert: ModelDegradation
+        expr: model_fraud_recall < 0.75
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Fraud Model Recall Dropped"
+          description: "Model recall performance has violently dropped below 75% thresholds!"
+
+      - alert: HighDataDrift
+        expr: data_feature_drift_ratio > 0.20
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Data Drift Detected"
+          description: "Statistically significant analytical drift detected on over 20% of features."
